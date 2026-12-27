@@ -151,7 +151,7 @@ for i in range(4):
 fofo('porta_luvas',.66,.757,1.60,.50,.012,.10,'painel','interior',.004)
 for s in (-1,1):
     fofo('porta_int',s*1.10,.30,1.38,.05,1.05,.46,'interior','interior',.02); fofo('apoio_braco',s*1.05,.30,1.52,.09,.55,.06,'painel','interior',.025); tube('puxador',[(s*1.05,.62,1.46),(s*1.01,.66,1.50),(s*1.05,.70,1.54)],.010,'plastico','interior',8)
-    fofo('peitoril',s*1.090,.30,1.712,.11,1.30,.05,'painel','interior',.018)
+    fofo('peitoril',s*1.092,.31,1.728,.115,1.36,.085,'painel','interior',.018)
     fofo('parassol',s*.55,.78,2.535,.70,.022,.17,'interior','interior',.010,Matrix.Rotation(-1.25,4,'X'))
     x=s*.62
     fofo('banco',x,.12,1.60,.36,.50,.13,'banco','interior',.05); fofo('encosto',x,-.15,1.93,.34,.11,.60,'banco','interior',.05,Matrix.Rotation(-.12,4,'X'))

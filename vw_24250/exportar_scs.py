@@ -73,8 +73,8 @@ acc+=[('paint_job','vehicle_paint_job_accessory',D+'/paint_job/color0.sii','\tba
 s='SiiNunit\n{\nvehicle : .tdealer.vw24250\n{\n\tfuel_relative: 0.5\n'+''.join('\taccessories[]: .vw24250.%s\n'%a[0] for a in acc)+'}\n'
 for k,t,f,x in acc: s+='\n%s : .vw24250.%s\n{\n%s\twear: 0\n\tdata_path: "%s"\n}\n'%(t,k,x,f)
 w('/def/vehicle/truck_dealer/man/vw24250.sii',s+'}\n')   # o jogo base nao tem concessionaria VW
-w('/manifest.sii','SiiNunit\n{\nmod_package : .package_name\n{\n\tpackage_version: "0.2"\n\tdisplay_name: "VW Constellation 24.250 Bob (teste)"\n\tauthor: "mods-para-ets2"\n\tcategory[]: "truck"\n\ticon: "icon.jpg"\n\tdescription_file: "mod_description.txt"\n}\n}\n')
-w('/mod_description.txt','Volkswagen Constellation 24.250 6x2 "Bob", modelado do zero.\nVersao de teste 0.2. Vendido na concessionaria MAN.\n')
+w('/manifest.sii','SiiNunit\n{\nmod_package : .package_name\n{\n\tpackage_version: "0.2.1"\n\tdisplay_name: "VW Constellation 24.250 Bob (teste)"\n\tauthor: "mods-para-ets2"\n\tcategory[]: "truck"\n\ticon: "icon.jpg"\n\tdescription_file: "mod_description.txt"\n}\n}\n')
+w('/mod_description.txt','Volkswagen Constellation 24.250 6x2 "Bob", modelado do zero.\nVersao de teste 0.2.1. Vendido na concessionaria MAN.\n')
 im=bpy.data.images.load(os.path.join(BASE,'render','frente34.png')); im.scale(288,162); px=list(im.pixels)
 ic=bpy.data.images.new('ic',276,162); ic.pixels=[px[(y*288+x+6)*4+c] for y in range(162) for x in range(276) for c in range(4)]
 ic.file_format='JPEG'; ic.filepath_raw=OUT+'/icon.jpg'; ic.save()
