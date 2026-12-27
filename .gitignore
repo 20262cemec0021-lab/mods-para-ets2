@@ -1,0 +1,12 @@
+# gerados pelos scripts
+mod_fonte/
+*.scs
+*.glb
+*.blend1
+__pycache__/
+
+# segredos e ambientes
+.env
+.env.*
+venv/
+.venv/
