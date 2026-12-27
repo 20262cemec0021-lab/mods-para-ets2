@@ -119,7 +119,8 @@ bm=bmesh.new(); inner=[[(x*.965,-1.13+(y+1.13)*.955,z-.02) for x,y,z in r] for r
 vs,F2=grid(bm,inner,True); bm.faces.new(vs[-1]); bm.faces.new(vs[0])
 kill=[F2[i,j] for i in (5,6,7) for j in sym(range(0,6))+sym(range(9,11))+sym(range(17,19))]
 bmesh.ops.delete(bm,geom=kill,context='FACES')
-obj('forro',bm,['interior'],'interior',True)
+o=obj('forro',bm,['interior'],'interior',True)
+for p in o.data.polygons: p.flip()   # visivel por dentro da cabine
 
 # ---------------- CAPO ----------------
 def hoodsec(y,w,top,bot,n=2.7,k=18):

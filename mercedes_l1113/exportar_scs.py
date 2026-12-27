@@ -142,8 +142,8 @@ acc=[('data','vehicle_accessory',D+'/data.sii')]+[(k,'vehicle_accessory','%s/%s'
 s='SiiNunit\n{\nvehicle : .tdealer.l1113\n{\n\tfuel_relative: 0.5\n'+''.join('\taccessories[]: .l1113.%s\n'%a[0] for a in acc)+'}\n'
 for k,t,f in acc: s+='\n%s : .l1113.%s\n{\n%s%s\twear: 0\n\tdata_path: "%s"\n}\n'%(t,k,'\toffset: 0\n' if 'wheel' in t else '','\tbase_color: (0.012, 0.10, 0.32)\n' if 'paint' in t else '',f)
 w('/def/vehicle/truck_dealer/mercedes/l1113.sii',s+'}\n')
-w('/manifest.sii','SiiNunit\n{\nmod_package : .package_name\n{\n\tpackage_version: "0.1"\n\tdisplay_name: "Mercedes-Benz L-1113 (teste)"\n\tauthor: "L1113 BR"\n\tcategory[]: "truck"\n\ticon: "icon.jpg"\n\tdescription_file: "mod_description.txt"\n}\n}\n')
-w('/mod_description.txt','Mercedes-Benz L-1113 cavalo 4x2, modelado do zero.\nVersao de teste 0.1.\n')
+w('/manifest.sii','SiiNunit\n{\nmod_package : .package_name\n{\n\tpackage_version: "0.1.1"\n\tdisplay_name: "Mercedes-Benz L-1113 (teste)"\n\tauthor: "L1113 BR"\n\tcategory[]: "truck"\n\ticon: "icon.jpg"\n\tdescription_file: "mod_description.txt"\n}\n}\n')
+w('/mod_description.txt','Mercedes-Benz L-1113 cavalo 4x2, modelado do zero.\nVersao de teste 0.1.1.\n')
 im=bpy.data.images.load(os.path.join(BASE,'render','frente34.png')); im.scale(288,162); px=list(im.pixels)
 ic=bpy.data.images.new('ic',276,162); ic.pixels=[px[(y*288+x+6)*4+c] for y in range(162) for x in range(276) for c in range(4)]
 ic.file_format='JPEG'; ic.filepath_raw=OUT+'/icon.jpg'; ic.save()

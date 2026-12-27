@@ -6,6 +6,18 @@ from exportador import *
 V='/vehicle/truck/vw_24250'; N='volkswagen.vw24250'; D='/def/vehicle/truck/'+N; OUT=os.path.join(BASE,'mod_fonte')
 X.iniciar(os.path.join(BASE,'vw_24250.blend'),OUT,V,D)
 O=bpy.data.objects; R=.505; E2=-3.70; E3=-4.95; EYE=Vector((-.62,.16,2.30)); COR='(0.88, 0.55, 0.01)'
+def material(m):
+    """nome__grupo -> efeito SCS com a textura assada do grupo (alfa = brilho)"""
+    n,g=m.name.split('__'); refl=('texture[1]:texture_reflection','/material/environment/vehicle_reflection'); tx=('texture[0]:texture_base',V+'/'+g)
+    def at(d,s,sh): return [('FLOAT3','diffuse',*d),('FLOAT3','specular',s,s,s),('FLOAT','shininess',sh),('FLOAT','add_ambient',0)]
+    env=lambda f:[('FLOAT3','env_factor',f,f,f),('FLOAT2','fresnel',.2,.9)]
+    if n=='pintura': return 'eut2.truckpaint',at((1,1,1),1.5,250)+env(.3),[tx,refl]
+    if n in('vidro','vidro_claro'): return 'eut2.glass',at((1,1,1),.5,95)+env(3 if n=='vidro' else 1)+[('FLOAT3','tint',.776,.8,.789) if n=='vidro' else ('FLOAT3','tint',.97,.98,.98),('FLOAT','tint_opacity',-.01)],[('texture[0]:texture_base',V+'/'+n),refl]
+    if n=='fresta': return 'eut2.dif.spec',at((.006,.006,.006),.05,10)+[('FLOAT','reflection',0)],[('texture[0]:texture_base',V+'/branco')]
+    f={'cromo':.9,'refletor':.8,'aluminio':.45,'metal':.25,'lente':.3,'laranja':.25,'vermelho':.25}.get(n)
+    if f: return 'eut2.dif.spec.add.env',at((1,1,1),1,90)+[('FLOAT','reflection',0)]+env(f),[tx,refl]
+    return 'eut2.dif.spec',at((1,1,1),.6,30)+[('FLOAT','reflection',0)],[tx]
+X.material=material
 L=[('chs','wheel_f_0_0','',(-1.02,0,R)),('chs','wheel_f_1_0','',(1.02,0,R)),
    # eixos traseiros sao contados de tras para a frente: 0/1 = truque, 2/3 = tracao
    ('chs','wheel_r_0_0','',(-1.04,E3,R)),('chs','wheel_r_1_0','',(1.04,E3,R)),('chs','wheel_r_2_0','',(-1.04,E2,R)),('chs','wheel_r_3_0','',(1.04,E2,R)),
@@ -30,7 +42,12 @@ for ax in ('diant','tras'):
         for l in ('esq','dir'): O['roda_%s_%s_%s'%(ax,l,pt)].location=(0,0,0)
         bpy.context.view_layer.update()
         model(V+'/rodas',ax+'_'+en,{'left':[O['roda_%s_esq_%s'%(ax,pt)]],'right':[O['roda_%s_dir_%s'%(ax,pt)]]},[('left','bb','',(-.142,0,R)),('right','bb','',(.142,0,R))] if pt=='pneu' else [],{'left':['left'],'right':['right']})
-tga('branco',(255,255,255,255)); tga('vidro',(150,165,160,90))
+tga('branco',(255,255,255,255)); tga('vidro',(150,165,160,90)); tga('vidro_claro',(235,240,240,18))
+import numpy as np
+for f in sorted(os.listdir(os.path.join(BASE,'texturas'))):   # o conversor so aceita TGA
+    n=f[:-4]; im=bpy.data.images.load(os.path.join(BASE,'texturas',f)); im.alpha_mode='CHANNEL_PACKED'; W_,H_=im.size
+    a=np.empty(W_*H_*4,'f'); im.pixels.foreach_get(a); a=(a.reshape(-1,4)*255+.5).astype('u1')[:,[2,1,0,3]]
+    w(V+'/%s.tga'%n,struct.pack('<BBBHHBHHHHBB',0,0,2,0,0,0,0,0,W_,H_,32,8)+a.tobytes(),'wb'); w(V+'/%s.tobj'%n,'map\t2d\t%s.tga\naddr\trepeat\trepeat\n'%n)
 
 # ---------------- DEFINICOES ----------------
 RODAS=['tire','disc','hub','nuts']
@@ -56,8 +73,8 @@ acc+=[('paint_job','vehicle_paint_job_accessory',D+'/paint_job/color0.sii','\tba
 s='SiiNunit\n{\nvehicle : .tdealer.vw24250\n{\n\tfuel_relative: 0.5\n'+''.join('\taccessories[]: .vw24250.%s\n'%a[0] for a in acc)+'}\n'
 for k,t,f,x in acc: s+='\n%s : .vw24250.%s\n{\n%s\twear: 0\n\tdata_path: "%s"\n}\n'%(t,k,x,f)
 w('/def/vehicle/truck_dealer/man/vw24250.sii',s+'}\n')   # o jogo base nao tem concessionaria VW
-w('/manifest.sii','SiiNunit\n{\nmod_package : .package_name\n{\n\tpackage_version: "0.1"\n\tdisplay_name: "VW Constellation 24.250 Bob (teste)"\n\tauthor: "mods-para-ets2"\n\tcategory[]: "truck"\n\ticon: "icon.jpg"\n\tdescription_file: "mod_description.txt"\n}\n}\n')
-w('/mod_description.txt','Volkswagen Constellation 24.250 6x2 "Bob", modelado do zero.\nVersao de teste 0.1. Vendido na concessionaria MAN.\n')
+w('/manifest.sii','SiiNunit\n{\nmod_package : .package_name\n{\n\tpackage_version: "0.2"\n\tdisplay_name: "VW Constellation 24.250 Bob (teste)"\n\tauthor: "mods-para-ets2"\n\tcategory[]: "truck"\n\ticon: "icon.jpg"\n\tdescription_file: "mod_description.txt"\n}\n}\n')
+w('/mod_description.txt','Volkswagen Constellation 24.250 6x2 "Bob", modelado do zero.\nVersao de teste 0.2. Vendido na concessionaria MAN.\n')
 im=bpy.data.images.load(os.path.join(BASE,'render','frente34.png')); im.scale(288,162); px=list(im.pixels)
 ic=bpy.data.images.new('ic',276,162); ic.pixels=[px[(y*288+x+6)*4+c] for y in range(162) for x in range(276) for c in range(4)]
 ic.file_format='JPEG'; ic.filepath_raw=OUT+'/icon.jpg'; ic.save()

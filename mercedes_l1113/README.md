@@ -1,4 +1,4 @@
-# Mercedes-Benz L-1113 (v0.1, ainda não testado no jogo)
+# Mercedes-Benz L-1113 (v0.1.1, ainda não testado no jogo)
 
 Cavalo 4x2 modelado do zero para o ETS2 1.58 ou mais novo.
 
@@ -16,7 +16,7 @@ Precisa de Python 3.13 com `bpy` (`pip install bpy==5.3.1`), Wine e o
     python modelo.py . --render
     python exportar_scs.py
     python validar.py mod_fonte
-    ./converter.sh /caminho/do/conversion_tools
+    ./converter.sh /caminho/do/conversion_tools 0.1.1
 
 Copie o `.scs` gerado para `Documentos/Euro Truck Simulator 2/mod/`.
 
